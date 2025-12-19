@@ -85,6 +85,25 @@ export default function JadwalManagement() {
         setShowModal(false);
     };
 
+    const handleExport = () => {
+        const headers = ['Mata Kuliah,Dosen,Hari,Jam Mulai,Jam Selesai,Ruangan,Kelas'];
+        const csvContent = jadwals.map(j =>
+            `"${j.mataKuliah}","${j.dosen}",${j.hari},${j.jamMulai},${j.jamSelesai},"${j.ruangan}","${j.kelas}"`
+        ).join('\n');
+
+        const blob = new Blob([headers + '\n' + csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'data-jadwal.csv';
+        a.click();
+        window.URL.revokeObjectURL(url);
+    };
+
+    const handlePrint = () => {
+        window.print();
+    };
+
     return (
         <div className="data-management">
             <div className="management-header">
@@ -92,13 +111,31 @@ export default function JadwalManagement() {
                     <h2>Data Jadwal</h2>
                     <p>Manajemen jadwal kuliah</p>
                 </div>
-                <button className="btn-primary" onClick={() => setShowModal(true)}>
-                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                        <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                    </svg>
-                    Tambah Jadwal
-                </button>
+                <div className="header-actions">
+                    <button className="btn-outline" onClick={handleExport}>
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            <path d="M7 10L12 15L17 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            <path d="M12 15V3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                        Export CSV
+                    </button>
+                    <button className="btn-outline" onClick={handlePrint}>
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 9V2H18V9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            <path d="M6 18H4C3.46957 18 2.96086 17.7893 2.58579 17.4142C2.21071 17.0391 2 16.5304 2 16V11C2 10.4696 2.21071 9.96086 2.58579 9.58579C2.96086 9.21071 3.46957 9 4 9H20C20.5304 9 21.0391 9.21071 21.4142 9.58579C21.7893 9.96086 22 10.4696 22 11V16C22 16.5304 21.7893 17.0391 21.4142 17.4142C21.0391 17.7893 20.5304 18 20 18H18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                            <path d="M18 14H6V22H18V14Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                        Print
+                    </button>
+                    <button className="btn-primary" onClick={() => setShowModal(true)}>
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                            <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                        </svg>
+                        Tambah Jadwal
+                    </button>
+                </div>
             </div>
 
             <div className="search-bar">
